@@ -1,4 +1,4 @@
-import {works} from './works.js?v=project-books-2';
+import {works} from './works.js?v=photo-edit-3';
 const main=document.querySelector('main'), menu=document.querySelector('#menu');
 const categories={all:'All work',play:'Games',product:'Product design',motion:'Film',visual:'Art & space'};
 const filters=document.querySelector('#filters');
@@ -18,7 +18,7 @@ function grid(){
 }
 function films(w){
  const f=w.films[selectedFilm];
- return `<section class="block"><h2>Film${w.films.length>1?'s':''}</h2><video class="${w.id==='wanju'?'portrait-film':'wide-film'}" controls playsinline preload="metadata" poster="./media/posters/${f.id}.webp" src="./media/film/${f.id}.mp4" aria-label="${f.title}"></video>${w.films.length>1?`<div class="playlist" aria-label="Select a film">${w.films.map((f,i)=>`<button data-film="${i}" aria-pressed="${i===selectedFilm}">${f.title}</button>`).join('')}</div>`:''}</section>`;
+ return `<section class="block"><h2>Film${w.films.length>1?'s':''}</h2><video class="${w.id==='wanju'?'portrait-film':'wide-film'}" controls playsinline preload="metadata" poster="./media/posters/${f.id}.webp${edition(w)}" src="./media/film/${f.id}.mp4" aria-label="${f.title}"></video>${w.films.length>1?`<div class="playlist" aria-label="Select a film">${w.films.map((f,i)=>`<button data-film="${i}" aria-pressed="${i===selectedFilm}">${f.title}</button>`).join('')}</div>`:''}</section>`;
 }
 function book(w){
  return `<section class="block"><div class="section-head"><h2>Book</h2><a href="./media/books/${w.id}/book.pdf${edition(w)}" target="_blank" rel="noopener">Open PDF ↗</a></div><div class="book"><img id="page-image" alt=""></div><div class="pager"><button data-step="-1" aria-label="Previous page">←</button><select id="page" aria-label="Select a page">${Array.from({length:w.book},(_,i)=>`<option value="${i+1}">${i+1} / ${w.book}</option>`).join('')}</select><button data-step="1" aria-label="Next page">→</button></div></section>`;
@@ -33,8 +33,10 @@ function detail(w){
  const description=`<header class="work-head"><a class="back" href="#${activeCategory}">← Back to work</a><p class="meta"><span>${w.date}</span><span>${w.medium}</span></p><h1>${w.title}</h1><p class="description">${w.description}</p>${demo?`<div class="play-link"><a class="launch" href="${demo}">${w.action} ↗</a><p class="controls-note">${w.controls}</p></div>`:''}</header>`;
  const cover=`<img src="./media/squares/${w.id}.webp${edition(w)}" width="900" height="900" alt="${w.title}" class="lead-image">`;
  const lead=!w.films||w.id==='wanju'?`<div class="lead">${demo?`<a href="${demo}" aria-label="${w.action}">${cover}</a>`:cover}</div>`:'';
- const stills=w.images?`<div class="stills">${w.images.map(im=>`<figure><img loading="lazy" src="./${im.src}" alt="${im.title}"><figcaption>${im.title}</figcaption></figure>`).join('')}</div>`:'';
- return (lead?'<div class="detail-intro">'+description+lead+'</div>':description)+(w.films?films(w):'')+(w.book?book(w):'')+stills+`<a href="${workURL(next)}" class="next"><small>Next work</small><span>${next.title} →</span></a>`;
+ const stills=w.images?`<div class="stills">${w.images.map(im=>`<figure class="${im.layout || 'pair'}"><img loading="lazy" src="./${im.src}" alt="${im.title}"><figcaption>${im.title}</figcaption></figure>`).join('')}</div>`:'';
+ const reader=w.book?book(w):'';
+ const gallery=w.bookAfterImages?stills+reader:reader+stills;
+ return (lead?'<div class="detail-intro">'+description+lead+'</div>':description)+gallery+(w.films?films(w):'')+`<a href="${workURL(next)}" class="next"><small>Next work</small><span>${next.title} →</span></a>`;
 }
 function render(){
  const w=workRoute();const key=location.hash.slice(1);if(!w)activeCategory=Object.hasOwn(categories,key)?key:'all';
@@ -45,7 +47,7 @@ main.addEventListener('click',e=>{
  const a=e.target.closest('a,button');if(!a)return;
  if(a.matches('.tile')){lastWork=a.dataset.id;homeY=scrollY}
  if(a.hasAttribute('data-step'))turn(workRoute(),pageNumber+Number(a.dataset.step));
- if(a.hasAttribute('data-film')){selectedFilm=Number(a.dataset.film);const f=workRoute().films[selectedFilm],v=main.querySelector('video');v.poster='./media/posters/'+f.id+'.webp';v.src='./media/film/'+f.id+'.mp4';v.setAttribute('aria-label',f.title);v.load();for(const btn of main.querySelectorAll('[data-film]'))btn.setAttribute('aria-pressed',String(a===btn));v.play().catch(()=>{})}
+ if(a.hasAttribute('data-film')){selectedFilm=Number(a.dataset.film);const f=workRoute().films[selectedFilm],v=main.querySelector('video');v.poster='./media/posters/'+f.id+'.webp'+edition(workRoute());v.src='./media/film/'+f.id+'.mp4';v.setAttribute('aria-label',f.title);v.load();for(const btn of main.querySelectorAll('[data-film]'))btn.setAttribute('aria-pressed',String(a===btn));v.play().catch(()=>{})}
 });
 main.addEventListener('change',e=>{if(e.target.id==='page')turn(workRoute(),Number(e.target.value))});
 let wasDetail=Boolean(workRoute());window.addEventListener('hashchange',()=>{closeMenu();pageNumber=1;selectedFilm=0;render();const detail=Boolean(workRoute());

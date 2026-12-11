@@ -28,7 +28,29 @@ export const works = [
     "description": "A clear bottle comes with a set of letters, numbers and symbols. Arrange them on the surface to give the bottle a message of its own.",
     "date": "2021 · Book edition",
     "cover": "media/covers/character-bottle.webp",
-    "book": 4
+    "assetVersion": "photo-edit-3",
+    "images": [
+      {
+        "src": "media/books/character-bottle/01.webp",
+        "title": "The packaging",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/character-bottle/02.webp",
+        "title": "Bottle, pouch and character sheets",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/character-bottle/03.webp",
+        "title": "Applying the lettering",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/character-bottle/04.webp",
+        "title": "Three finished bottles",
+        "layout": "pair"
+      }
+    ]
   },
   {
     "id": "10000-meows",
@@ -39,16 +61,40 @@ export const works = [
     "images": [
       {
         "src": "media/books/10000-meows/03.webp",
-        "title": "Drawings from the project"
+        "title": "A field of hand-drawn cats",
+        "layout": "wide"
       },
       {
-        "src": "media/books/10000-meows/09.webp",
-        "title": "Exhibition view"
+        "src": "media/books/10000-meows/02.webp",
+        "title": "Drawings on paper and canvas",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/10000-meows/08.webp",
+        "title": "Visitors at the illuminated panels",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/10000-meows/07.webp",
+        "title": "The gallery from the entrance",
+        "layout": "wide"
+      },
+      {
+        "src": "media/books/10000-meows/12.webp",
+        "title": "An installation visitors could draw on",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/10000-meows/13.webp",
+        "title": "A gathering in the gallery",
+        "layout": "pair"
       }
     ],
     "date": "2021 · Book edition",
     "cover": "media/covers/10000-meows.webp",
-    "book": 14
+    "book": 14,
+    "assetVersion": "photo-edit-3",
+    "bookAfterImages": true
   },
   {
     "id": "fish-party",
@@ -60,7 +106,25 @@ export const works = [
     "cover": "media/covers/fish-party.webp",
     "demo": "fish-party/",
     "action": "Go fishing",
-    "controls": "Tap to cast and tap again when a fish bites. Hold to reel it in and ease off when the line tightens."
+    "controls": "Tap to cast and tap again when a fish bites. Hold to reel it in and ease off when the line tightens.",
+    "assetVersion": "photo-edit-3",
+    "images": [
+      {
+        "src": "media/game-stills/fish-party/from-the-stern.webp",
+        "title": "The crew at sea",
+        "layout": "pair"
+      },
+      {
+        "src": "media/game-stills/fish-party/below-deck.webp",
+        "title": "Below the waterline",
+        "layout": "pair"
+      },
+      {
+        "src": "media/game-stills/fish-party/casting.webp",
+        "title": "Casting from the deck",
+        "layout": "device"
+      }
+    ]
   },
   {
     "id": "form",
@@ -72,15 +136,53 @@ export const works = [
     "cover": "media/covers/form.webp",
     "images": [
       {
-        "src": "media/art/model.webp",
-        "title": "Space and models"
+        "src": "media/books/form/02.webp",
+        "title": "Daylight in the hall",
+        "layout": "wide"
       },
       {
-        "src": "media/art/drawing.webp",
-        "title": "Selected drawings"
+        "src": "media/books/form/05.webp",
+        "title": "Plans and a physical model",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/form/07.webp",
+        "title": "An illuminated city model",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/form/18.webp",
+        "title": "Beneath the folding structure",
+        "layout": "wide"
+      },
+      {
+        "src": "media/books/form/19.webp",
+        "title": "The pavilion at dusk",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/form/21.webp",
+        "title": "Construction and assembly studies",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/form/25.webp",
+        "title": "Plan, section and the finished interior",
+        "layout": "wide"
+      },
+      {
+        "src": "media/books/form/28.webp",
+        "title": "Landscape sketches",
+        "layout": "pair"
+      },
+      {
+        "src": "media/books/form/29.webp",
+        "title": "Studies in colour and silhouette",
+        "layout": "pair"
       }
     ],
-    "book": 32
+    "book": 32,
+    "bookAfterImages": true
   },
   {
     "id": "honor",
@@ -112,15 +214,33 @@ export const works = [
     "images": [
       {
         "src": "media/art/characters.webp",
-        "title": "Character design"
+        "title": "Character design",
+        "layout": "pair"
       },
       {
         "src": "media/art/scenes.webp",
-        "title": "Scene design"
+        "title": "Scene design",
+        "layout": "pair"
       },
       {
-        "src": "media/art/ip.webp",
-        "title": "Character studies"
+        "src": "media/art/home.webp",
+        "title": "Story library",
+        "layout": "screen"
+      },
+      {
+        "src": "media/art/storyverse-story.webp",
+        "title": "Story overview",
+        "layout": "screen"
+      },
+      {
+        "src": "media/art/dialogue.webp",
+        "title": "A scene in dialogue",
+        "layout": "screen"
+      },
+      {
+        "src": "media/art/clip.webp",
+        "title": "A character scene",
+        "layout": "screen"
       }
     ],
     "films": [
@@ -140,7 +260,8 @@ export const works = [
         "id": "cub-tutorial",
         "title": "Little Cub tutorial"
       }
-    ]
+    ],
+    "assetVersion": "photo-edit-3"
   },
   {
     "id": "burning-man",
@@ -148,26 +269,31 @@ export const works = [
     "title": "Burning Man",
     "date": "2026",
     "medium": "Virtual installations",
-    "description": "A solar gate and a wind sculpture rise out of a virtual desert. These images bring a few of the festival’s installations together, in isolation and on the grounds.",
+    "description": "Visitors build sculptures together on a virtual desert playa. They have five minutes to fill the grounds before the installations burn and a new round begins.",
     "cover": "media/covers/burning-man.webp",
     "images": [
       {
-        "src": "media/art/festival.webp",
-        "title": "The festival grounds"
+        "src": "media/game-stills/burning-man/mirror-figure.webp",
+        "title": "A mirrored figure in the desert",
+        "layout": "device"
       },
       {
-        "src": "media/art/glass-bloom.webp",
-        "title": "Glass Bloom"
+        "src": "media/game-stills/burning-man/spiral.webp",
+        "title": "Twisting sails around a tower",
+        "layout": "device"
       },
       {
-        "src": "media/art/sun-gate.webp",
-        "title": "Sun Gate"
+        "src": "media/game-stills/burning-man/arrival.webp",
+        "title": "Arriving at the festival",
+        "layout": "device"
       },
       {
-        "src": "media/art/wind-cathedral.webp",
-        "title": "Wind Cathedral"
+        "src": "media/game-stills/burning-man/festival.webp",
+        "title": "Walking among the installations",
+        "layout": "device"
       }
-    ]
+    ],
+    "assetVersion": "photo-edit-3"
   },
   {
     "id": "cat",
@@ -198,7 +324,8 @@ export const works = [
     ],
     "demo": "slap-duel/",
     "action": "Enter the arena",
-    "controls": "Tap the action button or press Space to lock in the power of your move."
+    "controls": "Tap the action button or press Space to lock in the power of your move.",
+    "assetVersion": "photo-edit-3"
   },
   {
     "id": "farmina",
@@ -210,7 +337,30 @@ export const works = [
     "cover": "media/covers/farmina.webp",
     "demo": "farmina/",
     "action": "Visit the farm",
-    "controls": "Drag the joystick or use the arrow keys to walk. Approach a plot or an animal to reveal its actions."
+    "controls": "Drag the joystick or use the arrow keys to walk. Approach a plot or an animal to reveal its actions.",
+    "assetVersion": "photo-edit-3",
+    "images": [
+      {
+        "src": "media/game-stills/farmina/autumn-garden.webp",
+        "title": "Autumn in a neighbour’s garden",
+        "layout": "pair"
+      },
+      {
+        "src": "media/game-stills/farmina/cottage.webp",
+        "title": "The farmhouse in summer grass",
+        "layout": "pair"
+      },
+      {
+        "src": "media/game-stills/farmina/home-path.webp",
+        "title": "Walking the farm",
+        "layout": "device"
+      },
+      {
+        "src": "media/game-stills/farmina/camera.webp",
+        "title": "Through the in-game camera",
+        "layout": "device"
+      }
+    ]
   },
   {
     "id": "boyfriend",
@@ -225,7 +375,8 @@ export const works = [
         "id": "ideal-boyfriend",
         "title": "Play the film"
       }
-    ]
+    ],
+    "assetVersion": "photo-edit-3"
   },
   {
     "id": "fight-club",
@@ -237,6 +388,29 @@ export const works = [
     "cover": "media/covers/fight-club.webp",
     "demo": "fight-club/",
     "action": "Enter the club",
-    "controls": "Open the robot builder at the bottom of the arena. Enter a description or roll a random design, then join the queue."
+    "controls": "Open the robot builder at the bottom of the arena. Enter a description or roll a random design, then join the queue.",
+    "assetVersion": "photo-edit-3",
+    "images": [
+      {
+        "src": "media/game-stills/fight-club/pink-corner.webp",
+        "title": "In the pink corner",
+        "layout": "pair"
+      },
+      {
+        "src": "media/game-stills/fight-club/green-corner.webp",
+        "title": "In the green corner",
+        "layout": "pair"
+      },
+      {
+        "src": "media/game-stills/fight-club/builder.webp",
+        "title": "Designing a robot",
+        "layout": "device"
+      },
+      {
+        "src": "media/game-stills/fight-club/ring.webp",
+        "title": "At ringside",
+        "layout": "device"
+      }
+    ]
   }
 ];
