@@ -1,4 +1,4 @@
-import {works} from './works.js?v=photo-edit-3';
+import {works} from './works.js?v=cover-tone-1';
 const main=document.querySelector('main'), menu=document.querySelector('#menu');
 const categories={all:'All work',play:'Games',product:'Product design',motion:'Film',visual:'Art & space'};
 const filters=document.querySelector('#filters');
@@ -12,9 +12,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.class
 document.querySelector('.sidebar').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
 const edition = w => w.assetVersion ? '?v='+encodeURIComponent(w.assetVersion) : '';
+const coverYear = date => (date.match(/\b\d{4}\b/g) || []).join('–');
 function grid(){
  const matches=works.filter(w=>activeCategory==='all'||w.type===activeCategory);
- return `<h1 class="sr">${categories[activeCategory]} by Spec Su</h1><div class="grid">${matches.map((w,i)=>`<a class="tile" data-id="${w.id}" href="${workURL(w)}"><img alt="" src="./media/squares/${w.id}-480.webp${edition(w)}" srcset="./media/squares/${w.id}-480.webp${edition(w)} 480w, ./media/squares/${w.id}.webp${edition(w)} 900w" sizes="(max-width:700px) 48vw,(max-width:990px) 36vw,26vw" width="900" height="900" ${i===0?'fetchpriority="high"':'decoding="async"'} ${i<6?'':'loading="lazy"'}><span class="tile-info"><strong>${w.title}</strong><small>${w.date}</small></span></a>`).join('')}</div>`;
+ return `<h1 class="sr">${categories[activeCategory]} by Spec Su</h1><div class="grid">${matches.map((w,i)=>`<a class="tile" data-id="${w.id}" href="${workURL(w)}"><img alt="" data-cover="${w.id}" src="./media/squares/${w.id}-480.webp${edition(w)}" srcset="./media/squares/${w.id}-480.webp${edition(w)} 480w, ./media/squares/${w.id}.webp${edition(w)} 900w" sizes="(max-width:700px) 48vw,(max-width:990px) 36vw,26vw" width="900" height="900" ${i===0?'fetchpriority="high"':'decoding="async"'} ${i<6?'':'loading="lazy"'}><span class="tile-info"><strong>${w.title}</strong><small>${coverYear(w.date)}</small></span></a>`).join('')}</div>`;
 }
 function films(w){
  const f=w.films[selectedFilm];
@@ -31,7 +32,7 @@ function turn(w,n){
 function detail(w){
  const series=works.filter(item=>activeCategory==='all'||item.type===activeCategory);const next=series.length>1?series[(series.indexOf(w)+1)%series.length]:works[(works.indexOf(w)+1)%works.length],demo=w.demo?'./demos/'+w.demo:'';
  const description=`<header class="work-head"><a class="back" href="#${activeCategory}">← Back to work</a><p class="meta"><span>${w.date}</span><span>${w.medium}</span></p><h1>${w.title}</h1><p class="description">${w.description}</p>${demo?`<div class="play-link"><a class="launch" href="${demo}">${w.action} ↗</a><p class="controls-note">${w.controls}</p></div>`:''}</header>`;
- const cover=`<img src="./media/squares/${w.id}.webp${edition(w)}" width="900" height="900" alt="${w.title}" class="lead-image">`;
+ const cover=`<img src="./media/squares/${w.id}.webp${edition(w)}" width="900" height="900" alt="${w.title}" class="lead-image" data-cover="${w.id}">`;
  const lead=!w.films||w.id==='wanju'?`<div class="lead">${demo?`<a href="${demo}" aria-label="${w.action}">${cover}</a>`:cover}</div>`:'';
  const stills=w.images?`<div class="stills">${w.images.map(im=>`<figure class="${im.layout || 'pair'}"><img loading="lazy" src="./${im.src}" alt="${im.title}"><figcaption>${im.title}</figcaption></figure>`).join('')}</div>`:'';
  const reader=w.book?book(w):'';

@@ -328,41 +328,6 @@ export const works = [
     "assetVersion": "photo-edit-3"
   },
   {
-    "id": "farmina",
-    "type": "play",
-    "title": "Farmina",
-    "date": "2026",
-    "medium": "3D farm game",
-    "description": "A little farm with room for crops, newly hatched animals and a few neighbours. Wishes let you experiment with what the animals look like.",
-    "cover": "media/covers/farmina.webp",
-    "demo": "farmina/",
-    "action": "Visit the farm",
-    "controls": "Drag the joystick or use the arrow keys to walk. Approach a plot or an animal to reveal its actions.",
-    "assetVersion": "photo-edit-3",
-    "images": [
-      {
-        "src": "media/game-stills/farmina/autumn-garden.webp",
-        "title": "Autumn in a neighbour’s garden",
-        "layout": "pair"
-      },
-      {
-        "src": "media/game-stills/farmina/cottage.webp",
-        "title": "The farmhouse in summer grass",
-        "layout": "pair"
-      },
-      {
-        "src": "media/game-stills/farmina/home-path.webp",
-        "title": "Walking the farm",
-        "layout": "device"
-      },
-      {
-        "src": "media/game-stills/farmina/camera.webp",
-        "title": "Through the in-game camera",
-        "layout": "device"
-      }
-    ]
-  },
-  {
     "id": "boyfriend",
     "type": "motion",
     "title": "The Ideal Boyfriend",
