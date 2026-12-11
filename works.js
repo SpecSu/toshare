@@ -1,23 +1,54 @@
 export const works = [
   {
     "id": "toshow",
-    "type": "visual",
+    "type": "product",
     "title": "TOSHOW",
-    "date": "2021 · Book edition",
-    "medium": "Drawing · Exhibition",
-    "description": "Visitors draw alongside a roomful of oversized, illustrated creatures. The book follows the same hand-drawn lines across walls, objects and exhibition spaces.",
-    "cover": "media/covers/toshow.webp",
+    "medium": "Mobile drawing app",
+    "description": "TOSHOW turns a phone screen into a pocket canvas. Draw with a fingertip, share a doodle and browse drawings made by other people.",
     "images": [
       {
-        "src": "media/art/wall.webp",
-        "title": "Exhibition view"
+        "src": "media/books/toshow/06.webp?v=app-edition",
+        "title": "Drawing and sharing on TOSHOW"
       },
       {
-        "src": "media/art/train.webp",
-        "title": "TOSHOW merchandise"
+        "src": "media/books/toshow/07.webp?v=app-edition",
+        "title": "Inside the app"
       }
     ],
-    "book": 34
+    "assetVersion": "app-edition",
+    "date": "2021 · Book edition",
+    "cover": "media/covers/toshow.webp",
+    "book": 16
+  },
+  {
+    "id": "character-bottle",
+    "type": "product",
+    "title": "Character Bottle",
+    "medium": "Product design",
+    "description": "A clear bottle comes with a set of letters, numbers and symbols. Arrange them on the surface to give the bottle a message of its own.",
+    "date": "2021 · Book edition",
+    "cover": "media/covers/character-bottle.webp",
+    "book": 4
+  },
+  {
+    "id": "10000-meows",
+    "type": "visual",
+    "title": "10,000 Meows Project",
+    "medium": "Participatory art · Exhibition",
+    "description": "Ask people to draw a cat and the same prompt produces a wall of different answers. The project brought those individual drawings together in an exhibition.",
+    "images": [
+      {
+        "src": "media/books/10000-meows/03.webp",
+        "title": "Drawings from the project"
+      },
+      {
+        "src": "media/books/10000-meows/09.webp",
+        "title": "Exhibition view"
+      }
+    ],
+    "date": "2021 · Book edition",
+    "cover": "media/covers/10000-meows.webp",
+    "book": 14
   },
   {
     "id": "fish-party",

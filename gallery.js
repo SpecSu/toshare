@@ -1,4 +1,4 @@
-import {works} from './works.js?v=square-1';
+import {works} from './works.js?v=project-books-2';
 const main=document.querySelector('main'), menu=document.querySelector('#menu');
 const categories={all:'All work',play:'Games',product:'Product design',motion:'Film',visual:'Art & space'};
 const filters=document.querySelector('#filters');
@@ -11,26 +11,27 @@ menu.onclick=()=>{const open=document.body.classList.toggle('menu-open');menu.se
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){closeMenu();menu.focus()}});
 document.querySelector('.sidebar').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
+const edition = w => w.assetVersion ? '?v='+encodeURIComponent(w.assetVersion) : '';
 function grid(){
  const matches=works.filter(w=>activeCategory==='all'||w.type===activeCategory);
- return `<h1 class="sr">${categories[activeCategory]} by Spec Su</h1><div class="grid">${matches.map((w,i)=>`<a class="tile" data-id="${w.id}" href="${workURL(w)}"><img alt="" src="./media/squares/${w.id}-480.webp" srcset="./media/squares/${w.id}-480.webp 480w, ./media/squares/${w.id}.webp 900w" sizes="(max-width:700px) 48vw,(max-width:990px) 36vw,26vw" width="900" height="900" ${i===0?'fetchpriority="high"':'decoding="async"'} ${i<6?'':'loading="lazy"'}><span class="tile-info"><strong>${w.title}</strong><small>${w.date}</small></span></a>`).join('')}</div>`;
+ return `<h1 class="sr">${categories[activeCategory]} by Spec Su</h1><div class="grid">${matches.map((w,i)=>`<a class="tile" data-id="${w.id}" href="${workURL(w)}"><img alt="" src="./media/squares/${w.id}-480.webp${edition(w)}" srcset="./media/squares/${w.id}-480.webp${edition(w)} 480w, ./media/squares/${w.id}.webp${edition(w)} 900w" sizes="(max-width:700px) 48vw,(max-width:990px) 36vw,26vw" width="900" height="900" ${i===0?'fetchpriority="high"':'decoding="async"'} ${i<6?'':'loading="lazy"'}><span class="tile-info"><strong>${w.title}</strong><small>${w.date}</small></span></a>`).join('')}</div>`;
 }
 function films(w){
  const f=w.films[selectedFilm];
  return `<section class="block"><h2>Film${w.films.length>1?'s':''}</h2><video class="${w.id==='wanju'?'portrait-film':'wide-film'}" controls playsinline preload="metadata" poster="./media/posters/${f.id}.webp" src="./media/film/${f.id}.mp4" aria-label="${f.title}"></video>${w.films.length>1?`<div class="playlist" aria-label="Select a film">${w.films.map((f,i)=>`<button data-film="${i}" aria-pressed="${i===selectedFilm}">${f.title}</button>`).join('')}</div>`:''}</section>`;
 }
 function book(w){
- return `<section class="block"><div class="section-head"><h2>Book</h2><a href="./media/books/${w.id}/book.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div><div class="book"><img id="page-image" alt=""></div><div class="pager"><button data-step="-1" aria-label="Previous page">←</button><select id="page" aria-label="Select a page">${Array.from({length:w.book},(_,i)=>`<option value="${i+1}">${i+1} / ${w.book}</option>`).join('')}</select><button data-step="1" aria-label="Next page">→</button></div></section>`;
+ return `<section class="block"><div class="section-head"><h2>Book</h2><a href="./media/books/${w.id}/book.pdf${edition(w)}" target="_blank" rel="noopener">Open PDF ↗</a></div><div class="book"><img id="page-image" alt=""></div><div class="pager"><button data-step="-1" aria-label="Previous page">←</button><select id="page" aria-label="Select a page">${Array.from({length:w.book},(_,i)=>`<option value="${i+1}">${i+1} / ${w.book}</option>`).join('')}</select><button data-step="1" aria-label="Next page">→</button></div></section>`;
 }
 function turn(w,n){
  pageNumber=Math.min(w.book,Math.max(1,n));const im=document.querySelector('#page-image');
- im.src=`./media/books/${w.id}/${String(pageNumber).padStart(2,'0')}.webp`;im.alt=w.title+', page '+pageNumber;
+ im.src=`./media/books/${w.id}/${String(pageNumber).padStart(2,'0')}.webp${edition(w)}`;im.alt=w.title+', page '+pageNumber;
  document.querySelector('#page').value=pageNumber;document.querySelector('[data-step="-1"]').disabled=pageNumber===1;document.querySelector('[data-step="1"]').disabled=pageNumber===w.book;
 }
 function detail(w){
  const series=works.filter(item=>activeCategory==='all'||item.type===activeCategory);const next=series.length>1?series[(series.indexOf(w)+1)%series.length]:works[(works.indexOf(w)+1)%works.length],demo=w.demo?'./demos/'+w.demo:'';
  const description=`<header class="work-head"><a class="back" href="#${activeCategory}">← Back to work</a><p class="meta"><span>${w.date}</span><span>${w.medium}</span></p><h1>${w.title}</h1><p class="description">${w.description}</p>${demo?`<div class="play-link"><a class="launch" href="${demo}">${w.action} ↗</a><p class="controls-note">${w.controls}</p></div>`:''}</header>`;
- const cover=`<img src="./media/squares/${w.id}.webp" width="900" height="900" alt="${w.title}" class="lead-image">`;
+ const cover=`<img src="./media/squares/${w.id}.webp${edition(w)}" width="900" height="900" alt="${w.title}" class="lead-image">`;
  const lead=!w.films||w.id==='wanju'?`<div class="lead">${demo?`<a href="${demo}" aria-label="${w.action}">${cover}</a>`:cover}</div>`:'';
  const stills=w.images?`<div class="stills">${w.images.map(im=>`<figure><img loading="lazy" src="./${im.src}" alt="${im.title}"><figcaption>${im.title}</figcaption></figure>`).join('')}</div>`:'';
  return (lead?'<div class="detail-intro">'+description+lead+'</div>':description)+(w.films?films(w):'')+(w.book?book(w):'')+stills+`<a href="${workURL(next)}" class="next"><small>Next work</small><span>${next.title} →</span></a>`;
@@ -38,7 +39,7 @@ function detail(w){
 function render(){
  const w=workRoute();const key=location.hash.slice(1);if(!w)activeCategory=Object.hasOwn(categories,key)?key:'all';
  filters.querySelectorAll('a').forEach(a=>{if(a.dataset.filter===(w?w.type:activeCategory))a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
- document.title=(w?w.title:'Selected work')+' — Spec Su';main.classList.toggle('detail',Boolean(w));main.innerHTML=w?detail(w):grid();if(w?.book)turn(w,pageNumber);
+ document.title=(w?w.title:'Portfolio')+' — Spec Su';main.classList.toggle('detail',Boolean(w));main.innerHTML=w?detail(w):grid();if(w?.book)turn(w,pageNumber);
 }
 main.addEventListener('click',e=>{
  const a=e.target.closest('a,button');if(!a)return;
